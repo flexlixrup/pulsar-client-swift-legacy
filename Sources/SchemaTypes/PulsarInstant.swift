@@ -16,14 +16,24 @@ import Foundation
 
 /// The corresponding Swift type for a Pulsar Schema with type `instant`.
 public struct PulsarInstant: Sendable {
+
+	/// Seconds.
 	public let seconds: Int64
+
+	/// Nanonseconds.
 	public let nanos: Int32
 
+	/// Initialize a Pulsar Instant Type.
+	/// - Parameters:
+	///   - seconds: Seconds
+	///   - nanos: Nanoseconds
 	public init(seconds: Int64, nanos: Int32) {
 		self.seconds = seconds
 		self.nanos = nanos
 	}
 
+	/// Initialize a Pulsar Instant Type.
+	/// - Parameter date: The Date to initialize with
 	public init(date: Date) {
 		let totalSeconds = Int64(date.timeIntervalSince1970)
 		let nanos = Int32((date.timeIntervalSince1970 - Double(totalSeconds)) * 1_000_000_000)
@@ -31,6 +41,7 @@ public struct PulsarInstant: Sendable {
 		self.nanos = nanos
 	}
 
+	/// Get the Date out of a Pulsar Instant.
 	public var date: Date {
 		Date(timeIntervalSince1970: Double(seconds) + Double(nanos) / 1_000_000_000)
 	}

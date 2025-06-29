@@ -16,15 +16,23 @@ import Foundation
 
 /// The corresponding Swift type for a Pulsar Schema with type `timestamp`.
 public struct PulsarTimestamp: Sendable {
+
+	/// The date as a Pulsar timestmap.
 	public let pulsarDate: Int64
 
+	/// The Swift Date of a Pulsar Timestamp.
 	public var swiftDate: Date {
 		.init(timeIntervalSince1970: Double(pulsarDate))
 	}
+
+	/// Initialize a PulsarTimestamp from a Date.
+	/// - Parameter date: Date
 	public init(date: Date) {
 		pulsarDate = date.pulsarTimestamp.pulsarDate
 	}
 
+	/// Initialize a PulsarTimestamp from a timestamp aka Int64.
+	/// - Parameter timestamp: The timestamp
 	public init(timestamp: Int64) {
 		self.pulsarDate = timestamp
 	}

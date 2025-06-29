@@ -17,9 +17,23 @@ public struct Message<T: PulsarPayload>: Sendable {
 	/// The payload i.e. the actual message of a Pulsar Message.
 	public let payload: T
 
+	/// The metadata of the Message.
+	public let metadata: MessageMetadata?
+	let pulsarMessage: PulsarMessage?
+
 	/// Create a new Pulsar Message.
-	/// - Parameter payload: The payload of the Pulsar Message.
-	public init(payload: T) {
+	/// - Parameters:
+	///		- payload: The payload of the Pulsar Message.
+	/// 	- metadata: The metadata of the message. Do not fill manually on producing!
+	public init(payload: T, metadata: MessageMetadata? = nil) {
+		self.metadata = metadata
+		self.pulsarMessage = nil
+		self.payload = payload
+	}
+
+	init(payload: T, metadata: MessageMetadata? = nil, pulsarMessage: PulsarMessage) {
+		self.metadata = metadata
+		self.pulsarMessage = pulsarMessage
 		self.payload = payload
 	}
 }

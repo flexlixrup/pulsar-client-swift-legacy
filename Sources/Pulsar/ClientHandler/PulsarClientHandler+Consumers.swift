@@ -17,6 +17,7 @@ import NIOCore
 
 extension PulsarClientHandler {
 	func acknowledge(context: ChannelHandlerContext, message: PulsarMessage) {
+		logger.debug("Acknowledging message with id: \(message.command.message.messageID)")
 		var baseCommand = Pulsar_Proto_BaseCommand()
 		baseCommand.type = .ack
 		var ackCmd = Pulsar_Proto_CommandAck()

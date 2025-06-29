@@ -109,16 +109,35 @@ public final class PulsarConsumer<T: PulsarPayload>: AsyncSequence, Sendable, An
 	}
 
 	func handleMessasge(_ pulsarMessage: PulsarMessage) {
+		let metadata = MessageMetadata(
+			messageId: Int(pulsarMessage.messageMetadata?.sequenceID ?? UInt64()),
+			publishTimestamp: Int(pulsarMessage.messageMetadata?.publishTime ?? UInt64())
+		)
 		if let payload = pulsarMessage.payload {
 			do {
 				let typedPayload = try T.decode(from: payload)
 				continuation.yield(
-					Message(payload: typedPayload)
+					Message(payload: typedPayload, metadata: metadata, pulsarMessage: pulsarMessage)
 				)
 			} catch {
 				fail(error: error)
 			}
 		}
+	}
+
+	public func acknowledge(message: Message<T>) async throws {
+		// If autoacknowledge is set, we just return on manual acknowledgement
+		guard !autoAcknowledge else { return }
+
+		let handler = await stateManager.getHandler()
+		if let context = handler.correlationMap.context, let pulsarMessage = message.pulsarMessage {
+			handler.acknowledge(context: context, message: pulsarMessage)
+		}
+	}
+
+	@available(*, unavailable, message: "Negative acknowledgement is not implemented yet.")
+	public func negativeAcknowledge(message: Message<T>) async throws {
+		fatalError("Not implemented")
 	}
 
 	func handleClosing() async throws {
