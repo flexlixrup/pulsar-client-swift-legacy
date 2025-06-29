@@ -16,6 +16,7 @@ import Foundation
 import Logging
 import NIO
 import NIOFoundationCompat
+import NIOSSL
 
 final class PulsarClientHandler: ChannelInboundHandler, @unchecked Sendable {
 	let logger = Logger(label: "PulsarClientHandler")
