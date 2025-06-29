@@ -16,6 +16,7 @@ import Foundation
 import Logging
 import NIOCore
 import NIOFoundationCompat
+import SwiftProtobuf
 
 final class PulsarFrameDecoder: ByteToMessageDecoder {
 	typealias InboundIn = ByteBuffer
@@ -53,7 +54,7 @@ final class PulsarFrameDecoder: ByteToMessageDecoder {
 
 		let baseCommand = try Pulsar_Proto_BaseCommand(serializedBytes: Data(buffer: commandData))
 
-		let restOfMessage = totalLength - commandSize - 4  // Subtract commandSize field size
+		let restOfMessage = totalLength - commandSize - 4 // Subtract commandSize field size
 		guard restOfMessage > 0 else {
 			// Handle messages without payload
 			let message = PulsarMessage(command: baseCommand, brokerEntryMetadata: nil, messageMetadata: nil, payload: nil)
